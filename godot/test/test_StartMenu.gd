@@ -14,6 +14,39 @@ func after_each():
 	start_menu = null
 
 
+func test_start_menu_displays_the_current_project_name():
+	# arrange
+	var expected_title = "Math Minecraft"
+	
+	# act
+	var actual_title = start_menu.get_node("CenterContainer/VBoxContainer/TitleLabel").text
+	
+	# assert
+	assert_eq(actual_title, expected_title)
+
+
+func test_start_menu_uses_the_classic_start_label():
+	# arrange
+	var expected_label = "Spiel starten"
+
+	# act
+	var actual_label = start_menu.start_button.text
+
+	# assert
+	assert_eq(actual_label, expected_label)
+
+
+func test_start_menu_has_no_generic_start_button():
+	# arrange
+	var button_path = "CenterContainer/VBoxContainer/StartGenericButton"
+
+	# act
+	var generic_button = start_menu.get_node_or_null(button_path)
+
+	# assert
+	assert_null(generic_button)
+
+
 func test_game_mode_button_text_matches_normal_mode():
 	# arrange
 	GameSession.game_mode = GameSession.GameMode.NORMAL

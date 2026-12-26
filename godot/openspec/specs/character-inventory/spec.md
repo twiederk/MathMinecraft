@@ -27,16 +27,12 @@ The system SHALL assign each new character a zero-padded 3-digit id, starting th
 - **WHEN** the id derived from the character count is already taken
 - **THEN** the next free id is used
 
-### Requirement: Default and RPG characters
-The system SHALL ensure on startup that a default character (id "000", name "Steve", portrait "000") exists and load it as the current character. For the procedural RPG mode it SHALL be able to start a fresh character (id "rpg_default", name "Steve") equipped with the RPG knife and make it current.
+### Requirement: Default character
+The system SHALL ensure on startup that a default character (id "000", name "Steve", portrait "000") exists and load it as the current character.
 
 #### Scenario: First start
 - **WHEN** the character manager is ready and no character "000" exists
 - **THEN** "Steve" is created and saved, then loaded as the current character
-
-#### Scenario: RPG start
-- **WHEN** an RPG character is started
-- **THEN** the current character is a new "Steve" with the knife equipped
 
 ### Requirement: Portraits
 The system SHALL resolve a character's portrait through the portrait catalog by id, providing a texture and an idle texture. Looking up an unknown id MUST yield no portrait (and no texture). The classic player sprite uses the portrait's idle texture.
@@ -116,7 +112,7 @@ The system SHALL display the character's name, health bar (width 10 px per hit p
 - **THEN** the weapon row is hidden
 
 ### Requirement: Player movement
-The system SHALL move the player with the move_left/right/up/down input vector at speed 200, multiplied by 1.4 while sprint is held. The use_potion action uses a healing potion. Movement animation switches between moving and idle; the classic player flips its sprite horizontally when moving right, the RPG player when moving left and blends the animation by direction. The camera limits can be set per level.
+The system SHALL move the player with the move_left/right/up/down input vector at speed 200, multiplied by 1.4 while sprint is held. The use_potion action uses a healing potion. Movement animation switches between moving and idle; the classic player flips its sprite horizontally when moving right. The camera limits can be set per level.
 
 #### Scenario: Sprinting
 - **WHEN** sprint is held while moving

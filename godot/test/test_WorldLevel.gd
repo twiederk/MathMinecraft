@@ -42,7 +42,7 @@ func test_get_start_position_uses_the_nether_portal_marker():
 	var spawn_marker = autofree(Marker2D.new())
 	spawn_marker.position = Vector2(12, 34)
 	portal.spawn_point = spawn_marker
-	var level = _build_level("res://procedural/proc_gen_world.tscn", portal)
+	var level = _build_level("res://classic/overworld.tscn", portal)
 	GameSession.spawn_point = GameSession.SpawnPoint.NETHER_PORTAL
 
 	# act

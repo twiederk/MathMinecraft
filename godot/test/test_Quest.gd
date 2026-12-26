@@ -1,15 +1,15 @@
 extends GutTest
 
 
-func test_title_without_an_achievement_returns_the_quest_title():
+func test_quest_without_an_achievement_returns_its_title():
 	# arrange
-	var quest := Quest.new("procedural_floor_clear", "Ebene säubern", "Besiege alle Gegner dieser Ebene.")
+	var quest := Quest.new("dungeon", "Erobere den Dungeon", "Besiege alle Bewohner des Dungeons.")
 
 	# act
 	var title := quest.get_title()
 
 	# assert
-	assert_eq("Ebene säubern", title)
+	assert_eq("Erobere den Dungeon", title)
 
 
 func test_title_includes_the_formatted_achievement_bonus():

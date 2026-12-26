@@ -40,35 +40,6 @@ func test_good_level_defaults_to_one():
 	assert_eq(actual_level, 1)
 
 
-func test_procedural_enemy_levels(parameters = use_parameters([
-	["slimes/slime_yellow_stats", 1],
-	["slimes/slime_cyan_stats", 2],
-	["slimes/slime_magenta_stats", 3],
-	["slimes/slime_green_stats", 4],
-	["slimes/slime_stats", 5],
-	["slimes/slime_red_stats", 6],
-])):
-	# arrange
-	var stats: EnemyStats = load("res://procedural/enemies/%s.tres" % parameters[0])
-
-	# act
-	var actual_level = stats.level
-
-	# assert
-	assert_eq(actual_level, parameters[1])
-
-
-func test_healing_potion_uses_all_levels_sentinel():
-	# arrange
-	var good: GoodResource = load("res://procedural/items/healing_potion_good.tres")
-
-	# act
-	var actual_level = good.level
-
-	# assert
-	assert_eq(actual_level, GoodResource.LEVEL_ALL_DUNGEON_LEVELS)
-
-
 func after_each():
 	GameSession.difficulty_level = GameSession.DifficultyLevel.NORMAL
 	zombie_stats = null
@@ -117,17 +88,6 @@ func test_enderman_stats_score():
 	
 	# assert
 	assert_eq(actual_score, 212)
-
-
-func _get_slime_stats_snapshot(stats: EnemyStats) -> Dictionary:
-	return {
-		"max_hit_points": stats.get_max_hit_points(),
-		"damage": stats.get_damage(),
-		"max_number": stats.get_max_number(),
-		"arithmetic": stats.get_arithmetic(),
-		"time_limit": stats.get_time_limit(),
-		"armor": stats.get_armor()
-	}
 
 
 func test_enderdragon_stats_score():

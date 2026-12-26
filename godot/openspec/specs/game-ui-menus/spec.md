@@ -6,11 +6,11 @@ Describes the menus and in-game overlays (start menu, character creation, pause 
 ## Requirements
 
 ### Requirement: Start menu
-The system SHALL offer a start menu titled "Mathe Dungeon" with the buttons "Klassisches Spiel starten", "Generisches Spiel starten", difficulty, game mode, "Neuen Character erstellen", "Character wechseln", "Bestenliste" and "Beenden", with the focus on the start button. The character widget SHALL show name, health, damage, armor, wolf and allay counts and portrait of the active character.
+The system SHALL offer a start menu titled "Math Minecraft" with the buttons "Spiel starten", difficulty, game mode, "Neuen Character erstellen", "Character wechseln", "Bestenliste" and "Beenden", with the focus on the start button. The character widget SHALL show name, health, damage, armor, wolf and allay counts and portrait of the active character.
 
 #### Scenario: Opening
 - **WHEN** the start menu opens
-- **THEN** the active character's stats are shown and "Klassisches Spiel starten" has focus
+- **THEN** the active character's stats are shown and "Spiel starten" has focus
 
 #### Scenario: Quit
 - **WHEN** "Beenden" is pressed
@@ -24,18 +24,11 @@ The system SHALL toggle the difficulty between "Schwierigkeitsgrad: normal" and 
 - **THEN** the text becomes "Schwierigkeitsgrad: schwer"
 
 ### Requirement: Starting a game
-The system SHALL reset the session and achievements and start the countdown (timed run only) when "Klassisches Spiel starten" opens the overworld, and SHALL additionally start a procedural run with a new generic character when "Generisches Spiel starten" opens the procedural world.
+The system SHALL reset the session and achievements and start the countdown (timed run only) when "Spiel starten" opens the overworld.
 
 #### Scenario: Classic start
-- **WHEN** "Klassisches Spiel starten" is pressed
+- **WHEN** "Spiel starten" is pressed
 - **THEN** score and achievements are reset and the overworld scene loads
-
-### Requirement: Procedural standard character name
-The system SHALL assign the procedural game's standard character the display name "Spieler".
-
-#### Scenario: Procedural run starts
-- **WHEN** a procedural run creates its standard character
-- **THEN** the character's name is "Spieler"
 
 ### Requirement: Character creation dialog
 The system SHALL let the player enter a name (trimmed, truncated to 16 characters) and choose a portrait from the catalogue (the default "000" is highlighted initially). Creating with an empty name SHALL show "Bitte einen Namen eingeben." (cleared on further typing) and not create a character. A successful creation SHALL equip a wooden sword, save the character, make it active and return to the start menu; cancel returns without creating.
@@ -88,7 +81,7 @@ The system SHALL toggle the character sheet with its action from no overlay or t
 The system SHALL draw the health meter as a full bar of width hit points × 10 + 2 pixels over an empty bar of width max hit points × 10 + 2 pixels. The in-game stats sheet SHALL show the active character's name above the health meter, "Schaden: N" and "Rüstung: N", and update when the character's stats change.
 
 #### Scenario: Character name in gameplay stats
-- **WHEN** a classic or procedural game world is active
+- **WHEN** a classic game world is active
 - **THEN** the active character's name is shown above the health meter in the in-game stats sheet
 
 #### Scenario: Damage taken

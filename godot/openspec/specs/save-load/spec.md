@@ -56,6 +56,13 @@ The system SHALL, at startup, create and save a default character (id "000", nam
 - **WHEN** the game starts without save files
 - **THEN** a character "Steve" is created and active
 
+### Requirement: Legacy RPG character cleanup
+The system SHALL delete the saved character with id "rpg_default" on startup before making characters available for selection, while leaving all other saved characters unchanged.
+
+#### Scenario: Remove the legacy RPG character
+- **WHEN** a saved character with id "rpg_default" exists at startup
+- **THEN** its save is removed and all other saved characters remain available
+
 ### Requirement: Character selection and reload
 The system SHALL reload the active character from its save file and restore it to full hit points when the start menu opens. "Character wechseln" SHALL load the next saved character in list order (wrapping around) and heal it. A character created in the creation dialog SHALL be saved with an unused 3-digit id and become active.
 
@@ -66,13 +73,6 @@ The system SHALL reload the active character from its save file and restore it t
 #### Scenario: Switching
 - **WHEN** the last character in the list is active and the switch button is pressed
 - **THEN** the first character becomes active
-
-### Requirement: Generic mode character
-The system SHALL start a generic (procedural) game with a freshly created character named "Steve" with id "rpg_default" and a starting knife, saved to its own file, leaving other characters unchanged.
-
-#### Scenario: Generic game start
-- **WHEN** a generic game is started
-- **THEN** a new "rpg_default" character becomes the active character
 
 ### Requirement: Highscore persistence
 The system SHALL persist highscores separately from characters in "user://high_scores" and "user://high_scores_10min", written on every added score and read at startup.

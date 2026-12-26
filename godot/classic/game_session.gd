@@ -25,11 +25,6 @@ enum GameMode {
 	TIMED_RUN
 }
 
-enum RunType {
-	CLASSIC,
-	PROCEDURAL
-}
-
 const NO_SEED := 0
 const RUN_DURATION_SECONDS := 600.0
 
@@ -45,10 +40,8 @@ signal run_time_expired
 var difficulty_level: DifficultyLevel = DifficultyLevel.NORMAL
 var spawn_point: SpawnPoint = SpawnPoint.START
 var world_seed: int = NO_SEED
-var procedural_game_session := ProceduralGameSession.new()
 var highscore_rank: int = HighscoreManager.NO_RANK
 var game_mode: GameMode = GameMode.NORMAL
-var run_type: RunType = RunType.CLASSIC
 var run_duration_seconds: float = RUN_DURATION_SECONDS
 var run_time_left: float = 0.0
 var run_active: bool = false
@@ -95,78 +88,14 @@ func reset() -> void:
 	display_state = DisplayState.NONE
 	spawn_point = SpawnPoint.START
 	world_seed = NO_SEED
-	run_type = RunType.CLASSIC
-	procedural_game_session.reset_procedural_progression()
 	run_time_left = 0.0
 	run_active = false
-
-
-func start_classic_run() -> void:
-	run_type = RunType.CLASSIC
 
 
 func get_or_create_world_seed() -> int:
 	while world_seed == NO_SEED:
 		world_seed = randi()
 	return world_seed
-
-
-func start_procedural_run() -> FloorConfig:
-	run_type = RunType.PROCEDURAL
-	AchievementManager.reset()
-	var floor_config := procedural_game_session.start_procedural_run()
-	if floor_config == null:
-		return null
-	_register_planned_bosses()
-	return floor_config
-
-
-func _register_planned_bosses() -> void:
-	var dungeon := procedural_game_session.dungeon
-	for floor_index in range(1, dungeon.get_floor_count() + 1):
-		var boss_stats := dungeon.get_boss_stats(floor_index)
-		if boss_stats != null:
-			AchievementManager.register_planned_boss(floor_index, boss_stats)
-
-
-func get_procedural_floor_config(level_index: int) -> FloorConfig:
-	return procedural_game_session.get_procedural_floor_config(level_index)
-
-
-func get_procedural_clear_bonus(splits: int) -> int:
-	return procedural_game_session.get_procedural_clear_bonus(splits)
-
-
-func get_procedural_level() -> int:
-	return procedural_game_session.procedural_level
-
-
-func set_procedural_level(level_index: int) -> void:
-	procedural_game_session.procedural_level = level_index
-
-
-func is_procedural_spawn_at_end() -> bool:
-	return procedural_game_session.procedural_spawn_at_end
-
-
-func set_procedural_spawn_at_end(spawn_at_end: bool) -> void:
-	procedural_game_session.procedural_spawn_at_end = spawn_at_end
-
-
-func mark_procedural_enemy_cleared(level_index: int, generated_index: int) -> void:
-	procedural_game_session.mark_enemy_cleared(level_index, generated_index)
-
-
-func mark_procedural_item_picked_up(level_index: int, generated_index: int) -> void:
-	procedural_game_session.mark_item_picked_up(level_index, generated_index)
-
-
-func is_procedural_enemy_cleared(level_index: int, generated_index: int) -> bool:
-	return procedural_game_session.is_enemy_cleared(level_index, generated_index)
-
-
-func is_procedural_item_picked_up(level_index: int, generated_index: int) -> bool:
-	return procedural_game_session.is_item_picked_up(level_index, generated_index)
 
 
 func is_hard() -> bool:

@@ -37,6 +37,17 @@ func character_exists(id: String) -> bool:
 	return FileAccess.file_exists(_character_path(id))
 
 
+func delete_character(id: String) -> bool:
+	var path := _character_path(id)
+	if not FileAccess.file_exists(path):
+		return true
+	var error := DirAccess.remove_absolute(path)
+	if error != OK:
+		push_error("Failed to delete character save '%s' (error %d)." % [id, error])
+		return false
+	return true
+
+
 func list_character_ids() -> Array[String]:
 	var character_ids: Array[String] = []
 	var dir = DirAccess.open(CHARACTERS_DIR)
