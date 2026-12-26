@@ -86,7 +86,7 @@ func test_add_potion_accepts_more_than_five():
 		inventory.add_potion(_create_potion("healing_potion"))
 
 	# act
-	var result = inventory.add_potion(_create_potion("rpg_healing_potion"))
+	var result = inventory.add_potion(_create_potion("test_potion"))
 
 	# assert
 	assert_true(result)
@@ -166,10 +166,10 @@ func test_use_potion_removes_first_matching_type():
 	# arrange
 	var lighter := _create_good("lighter")
 	var classic_potion := _create_potion("healing_potion")
-	var rpg_potion := _create_potion("rpg_healing_potion")
+	var test_potion := _create_potion("test_potion")
 	inventory.equip_good(lighter)
 	inventory.add_potion(classic_potion)
-	inventory.add_potion(rpg_potion)
+	inventory.add_potion(test_potion)
 
 	# act
 	var result = inventory.use_potion()
@@ -177,7 +177,7 @@ func test_use_potion_removes_first_matching_type():
 	# assert
 	assert_true(result)
 	assert_eq(1, inventory.get_potion_count())
-	assert_eq([lighter, rpg_potion], inventory.goods)
+	assert_eq([lighter, test_potion], inventory.goods)
 
 
 func _weapon(id: String, damage: int) -> WeaponResource:

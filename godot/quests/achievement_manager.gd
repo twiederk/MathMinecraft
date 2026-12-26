@@ -50,10 +50,6 @@ var recent_unlocks: Array[String] = []
 const MAX_RECENT: int = 5
 
 var _locations: Dictionary = {}
-var generated_boss_quests: Array[Quest] = []
-var _generated_boss_achievement_ids: Array[String] = []
-
-const GENERATED_BOSS_ACHIEVEMENT_META := "generated_boss_achievement_id"
 
 
 func _ready() -> void:
@@ -73,50 +69,14 @@ func clear_locations() -> void:
 	_locations.clear()
 
 
-func register_planned_boss(level_index: int, stats: EnemyStats) -> String:
-	var achievement_id := "generated_boss_%d" % level_index
-	if achievement_id not in _generated_boss_achievement_ids:
-		var display_name := stats.name
-		var bonus := 400 + (100 * stats.level)
-		ACHIEVEMENTS[achievement_id] = Achievement.new(
-			"%s besiegt!" % display_name,
-			"Du hast %s auf Ebene %d besiegt." % [display_name, level_index],
-			1,
-			"generated_boss",
-			"",
-			bonus
-		)
-		generated_boss_quests.append(Quest.new(
-			achievement_id,
-			"Besiege %s" % display_name,
-			"Finde und besiege %s auf Ebene %d." % [display_name, level_index],
-			achievement_id
-		))
-		_generated_boss_achievement_ids.append(achievement_id)
-	return achievement_id
-
-
-func link_generated_boss(level_index: int, enemy: Enemy) -> void:
-	var achievement_id := "generated_boss_%d" % level_index
-	if achievement_id not in _generated_boss_achievement_ids:
-		push_error("No planned boss quest for floor %d." % level_index)
-		return
-	enemy.set_meta(GENERATED_BOSS_ACHIEVEMENT_META, achievement_id)
-
-
 func register_locations(enemies: Array) -> void:
 	for enemy in enemies:
 		if enemy is not Enemy or enemy.location == "":
 			continue
 		if not _locations.has(enemy.location):
-			_locations[enemy.location] = {"remaining_enemies": {}, "bonus": -1}
+			_locations[enemy.location] = {"remaining_enemies": {}}
 		var remaining: Dictionary = _locations[enemy.location].remaining_enemies
 		remaining[enemy.get_instance_id()] = true
-
-
-func register_location_bonus(location: String, bonus: int) -> void:
-	if _locations.has(location):
-		_locations[location].bonus = bonus
 
 
 func track_score(new_score: int) -> void:
@@ -126,13 +86,6 @@ func track_score(new_score: int) -> void:
 func track_enemy_defeat(enemy: Enemy) -> void:
 	_track_enemy_type_defeat(enemy.stats.name)
 	_track_location_defeat(enemy)
-	_track_generated_boss_defeat(enemy)
-
-
-func _track_generated_boss_defeat(enemy: Enemy) -> void:
-	var achievement_id: String = enemy.get_meta(GENERATED_BOSS_ACHIEVEMENT_META, "")
-	if achievement_id in _generated_boss_achievement_ids:
-		_unlock_achievement(achievement_id)
 
 
 func _track_enemy_type_defeat(enemy_name: String) -> void:
@@ -151,11 +104,10 @@ func _track_location_defeat(enemy: Enemy) -> void:
 		return
 	if not remaining.is_empty():
 		return
-	var bonus: int = location_data.bonus
 	_locations.erase(location)
 	var type = _location_to_type(location)
 	progress[type] = progress.get(type, 0) + 1
-	_check_progress_achievements(type, {"dungeon": bonus})
+	_check_progress_achievements(type)
 
 
 # Enemies are counted per dungeon, but all dungeons share one achievement.
@@ -173,7 +125,7 @@ func _set_progress(type: String, value: int) -> void:
 	_check_progress_achievements(type)
 
 
-func _check_progress_achievements(type: String, bonus_overrides: Dictionary = {}) -> void:
+func _check_progress_achievements(type: String) -> void:
 	var current = progress.get(type, 0)
 	var to_unlock: Array[String] = []
 	
@@ -185,14 +137,14 @@ func _check_progress_achievements(type: String, bonus_overrides: Dictionary = {}
 	
 	# unlocking may re-enter this function via score bonuses, so collect first
 	for achievement_id in to_unlock:
-		_unlock_achievement(achievement_id, bonus_overrides.get(achievement_id, -1))
+		_unlock_achievement(achievement_id)
 
 
 func _can_unlock(achievement_id: String) -> bool:
 	return achievement_id not in unlocked_achievements or ACHIEVEMENTS[achievement_id].repeatable
 
 
-func _unlock_achievement(achievement_id: String, bonus_override: int = -1) -> void:
+func _unlock_achievement(achievement_id: String) -> void:
 	if not _can_unlock(achievement_id):
 		return
 	
@@ -202,10 +154,7 @@ func _unlock_achievement(achievement_id: String, bonus_override: int = -1) -> vo
 	if recent_unlocks.size() > MAX_RECENT:
 		recent_unlocks.pop_front()
 	
-	var achievement = ACHIEVEMENTS[achievement_id]
-	if bonus_override >= 0:
-		achievement = Achievement.new(achievement.title, achievement.desc, achievement.target, achievement.type, achievement.badge_graphic, bonus_override, achievement.repeatable)
-	achievement_unlocked.emit(achievement)
+	achievement_unlocked.emit(ACHIEVEMENTS[achievement_id])
 
 
 func get_recent_unlocks() -> Array[String]:
@@ -217,7 +166,3 @@ func reset() -> void:
 	progress = {"score": 0, "eyes_of_ender": 0, "lighter": 0, "enderdragon": 0, "nether": 0, "dungeon": 0}
 	recent_unlocks.clear()
 	clear_locations()
-	for achievement_id in _generated_boss_achievement_ids:
-		ACHIEVEMENTS.erase(achievement_id)
-	_generated_boss_achievement_ids.clear()
-	generated_boss_quests.clear()
