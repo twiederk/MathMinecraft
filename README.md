@@ -1,5 +1,5 @@
-# MathDungeon
-Learning math while exploring a dungeon
+# Math Minecraft
+Learning math while exploring a Minecraft world.
 
 ## Main menu
 ![Screenshot of main menu](./resources/screenshots/screenshot-main_menu.jpg)

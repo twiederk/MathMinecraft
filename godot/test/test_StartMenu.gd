@@ -14,6 +14,17 @@ func after_each():
 	start_menu = null
 
 
+func test_start_menu_displays_the_current_project_name():
+	# arrange
+	var expected_title = "Math Minecraft"
+	
+	# act
+	var actual_title = start_menu.get_node("CenterContainer/VBoxContainer/TitleLabel").text
+	
+	# assert
+	assert_eq(actual_title, expected_title)
+
+
 func test_game_mode_button_text_matches_normal_mode():
 	# arrange
 	GameSession.game_mode = GameSession.GameMode.NORMAL

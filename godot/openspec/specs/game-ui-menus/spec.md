@@ -6,7 +6,7 @@ Describes the menus and in-game overlays (start menu, character creation, pause 
 ## Requirements
 
 ### Requirement: Start menu
-The system SHALL offer a start menu titled "Mathe Dungeon" with the buttons "Klassisches Spiel starten", "Generisches Spiel starten", difficulty, game mode, "Neuen Character erstellen", "Character wechseln", "Bestenliste" and "Beenden", with the focus on the start button. The character widget SHALL show name, health, damage, armor, wolf and allay counts and portrait of the active character.
+The system SHALL offer a start menu titled "Math Minecraft" with the buttons "Klassisches Spiel starten", "Generisches Spiel starten", difficulty, game mode, "Neuen Character erstellen", "Character wechseln", "Bestenliste" and "Beenden", with the focus on the start button. The character widget SHALL show name, health, damage, armor, wolf and allay counts and portrait of the active character.
 
 #### Scenario: Opening
 - **WHEN** the start menu opens

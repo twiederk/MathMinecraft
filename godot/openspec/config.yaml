@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  MathDungeon is a Godot 4.7 (GDScript) educational game in godot/. Pupils in
+  MathMinecraft is a Godot 4.8 (GDScript) educational game in godot/. Pupils in
   German elementary school, grades 3-4, learn math while exploring a dungeon.
   - The in-game UI and all exercise text are in German. Write OpenSpec artifacts in English.
   - Features must be understandable and playable by 8-10 year olds.

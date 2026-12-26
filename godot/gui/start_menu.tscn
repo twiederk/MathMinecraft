@@ -32,7 +32,7 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=851814384]
 layout_mode = 2
-text = "Mathe Dungeon"
+text = "Math Minecraft"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1329546142]
