@@ -5,20 +5,12 @@ Describes collectible items (weapons, armor, healing potions, Eye of Ender, ligh
 
 ## Requirements
 
-### Requirement: Item resources
-The system SHALL describe items as resources with id, name and icon. Weapons carry damage, armor carries an armor value, goods carry a level and a type (OTHER or HEALING_POTION). Their level is: weapon max(1, damage*2−2), armor armor*2, goods their level (default 1); a base item has invalid level −1. A weapon level SHALL never be 0, because 0 is reserved for goods that are available on all dungeon levels.
+### Requirement: Classic item resources
+The system SHALL describe items as resources with id, name and icon. Weapons carry damage, armor carries an armor value, and goods carry a type (OTHER or HEALING_POTION).
 
-#### Scenario: Levels
-- **WHEN** the level of a weapon with damage 3 and an armor with value 3 is requested
-- **THEN** they are 4 and 6
-
-#### Scenario: Weakest weapon level
-- **WHEN** the level of a weapon with damage 1 is requested
-- **THEN** it is 1, not 0
-
-#### Scenario: Knife only on early levels
-- **WHEN** procedural items are generated for dungeon level 3 or deeper
-- **THEN** the knife is not part of the item pool of any room tier
+#### Scenario: Classic item stats
+- **WHEN** an iron sword and iron helmet are loaded
+- **THEN** their damage and armor values are available as 3
 
 ### Requirement: Item catalog
 The system SHALL provide an item catalog that looks up weapons, armors and goods by id and returns null for unknown ids.
@@ -33,13 +25,6 @@ The classic game SHALL include wooden (damage 1), stone (2) and iron (3) swords 
 #### Scenario: Classic sword upgrade chain
 - **WHEN** the classic swords are compared by damage
 - **THEN** wooden is 1, stone is 2 and iron is 3
-
-### Requirement: RPG item set
-The procedural RPG mode SHALL use separate resources: weapons Messer 1, Dolch 2, Schwert 3, Eisschwert 4, Feuerschwert 5 and armors Lederruestung 1, Polsterruestung 2, Kettenruestung 3, Schuppenruestung 4, Plattenruestung 5, plus a potion with level 0.
-
-#### Scenario: RPG starting weapon
-- **WHEN** an RPG character starts
-- **THEN** it holds the knife with damage 1
 
 ### Requirement: Pick-up trigger
 The system SHALL emit item_picked_up when a body named "Player" enters an item's area; other bodies MUST be ignored. The game then calls the item's execute(), which applies its effect and removes the item.
