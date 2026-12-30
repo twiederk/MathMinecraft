@@ -11,10 +11,10 @@ const GAME_MODE_LABELS := {
 	GameSession.GameMode.TIMED_RUN: "Spielmodus: 10 min Lauf"
 }
 
-@onready var start_button = $CenterContainer/VBoxContainer/StartButton
-@onready var switch_character_button = $CenterContainer/VBoxContainer/SwitchCharacterButton
-@onready var difficulty_button: Button = $CenterContainer/VBoxContainer/DifficultyButton
-@onready var game_mode_button: Button = $CenterContainer/VBoxContainer/GameModeButton
+@onready var start_button = $CenterContainer/Content/VBoxContainer/StartButton
+@onready var switch_character_button = $CenterContainer/Content/VBoxContainer/SwitchCharacterButton
+@onready var difficulty_button: Button = $CenterContainer/Content/VBoxContainer/DifficultyButton
+@onready var game_mode_button: Button = $CenterContainer/Content/VBoxContainer/GameModeButton
 @onready var character_widget: CharacterWidget = $CharacterWidget
 
 
