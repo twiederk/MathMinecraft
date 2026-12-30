@@ -27,39 +27,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1944654635]
+[node name="Content" type="VBoxContainer" parent="CenterContainer"]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=851814384]
+[node name="TitleLabel" type="Label" parent="CenterContainer/Content" unique_id=851814384]
 layout_mode = 2
-text = "Math Minecraft"
+theme_override_font_sizes/font_size = 36
+text = "Minecraft Mathe"
 horizontal_alignment = 1
 
-[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1329546142]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Content" unique_id=1944654635]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="StartButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=1329546142]
 layout_mode = 2
 text = "Spiel starten"
 
-[node name="DifficultyButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1859544391]
+[node name="DifficultyButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=1859544391]
 layout_mode = 2
 text = "Schwierigkeitsgrad: normal"
 
-[node name="GameModeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1859544392]
+[node name="GameModeButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=1859544392]
 layout_mode = 2
 text = "Spielmodus: normal"
 
-[node name="NewCharacterButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1329546143]
+[node name="NewCharacterButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=1329546143]
 layout_mode = 2
 text = "Neuen Character erstellen"
 
-[node name="SwitchCharacterButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1746410147]
+[node name="SwitchCharacterButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=1746410147]
 layout_mode = 2
 text = "Character wechseln"
 
-[node name="HighscoresButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=587580212]
+[node name="HighscoresButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=587580212]
 layout_mode = 2
 text = "Bestenliste"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=156885869]
+[node name="QuitButton" type="Button" parent="CenterContainer/Content/VBoxContainer" unique_id=156885869]
 layout_mode = 2
 text = "Beenden"
 
@@ -76,10 +81,10 @@ offset_bottom = 60.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_game_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/DifficultyButton" to="." method="_on_difficulty_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/GameModeButton" to="." method="_on_game_mode_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/NewCharacterButton" to="." method="_on_new_character_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/SwitchCharacterButton" to="." method="_on_switch_character_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HighscoresButton" to="." method="_on_highscores_button_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/StartButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/DifficultyButton" to="." method="_on_difficulty_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/GameModeButton" to="." method="_on_game_mode_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/NewCharacterButton" to="." method="_on_new_character_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/SwitchCharacterButton" to="." method="_on_switch_character_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/HighscoresButton" to="." method="_on_highscores_button_pressed"]
+[connection signal="pressed" from="CenterContainer/Content/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
