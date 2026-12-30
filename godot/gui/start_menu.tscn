@@ -32,7 +32,8 @@ layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=851814384]
 layout_mode = 2
-text = "Math Minecraft"
+theme_override_font_sizes/font_size = 36
+text = "Minecraft Mathe"
 horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1329546142]
