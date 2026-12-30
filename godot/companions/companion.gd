@@ -33,6 +33,8 @@ func execute() -> void:
 func start_following(player: Player) -> void:
 	is_following = true
 	player_reference = player
+	add_collision_exception_with(player)
+	player.add_collision_exception_with(self)
 
 
 func _follow_player(_delta: float) -> void:

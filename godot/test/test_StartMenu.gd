@@ -16,7 +16,7 @@ func after_each():
 
 func test_start_menu_displays_the_current_project_name():
 	# arrange
-	var expected_title = "Math Minecraft"
+	var expected_title = "Minecraft Mathe"
 	
 	# act
 	var actual_title = start_menu.get_node("CenterContainer/VBoxContainer/TitleLabel").text
